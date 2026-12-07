@@ -11,6 +11,7 @@ from classes.Cenario import Cenario
 from classes.Professor import Professor
 from classes.Porta import Porta
 from classes.BaseDesafio import criar_desafio_por_fase
+from classes.AtaqueProfessor import AtaqueProfessor
 from constantes import (VEL_LETRA_FASE1, VEL_LETRA_FASE2, VEL_LETRA_FASE3, PALAVRAS_FASE1, PALAVRAS_FASE2,
     PALAVRAS_FASE3, PROIBIDAS_FASE1, PROIBIDAS_FASE2, PROIBIDAS_FASE3, CHANCE_PROIBIDA, CHANCE_CORACAO,CHANCE_SAPATO, CHANCE_RAIO, CHANCE_RELOGIO,
     DURACAO_LENTIDAO, FATOR_LENTIDAO, DURACAO_RAPIDEZ, FATOR_RAPIDEZ, DURACAO_RELOGIO, FATOR_RELOGIO, VIDAS_MAXIMAS, VIDAS_INICIAIS,
@@ -82,6 +83,9 @@ class Fase:
             self.professor = Professor(480, 350, "NAVIN")
             self.dialogo_pos_fase = DIALOGO_POS_FASE3
 
+        # professor que aparece no topo durante o desafio jogando palavras proibidas
+        self.ataque = AtaqueProfessor(self.professor.nome)
+
         # Controle dos estados
         self.estado = "entrada"
         self.tempo_entrada = pygame.time.get_ticks()
@@ -103,6 +107,7 @@ class Fase:
                 tela.get_width(),
                 tela.get_height(),
             )
+            self.ataque.reiniciar()
 
     # remove a interface do desafio para voltar à sala normal
     def sair_desafio(self):
@@ -176,6 +181,7 @@ class Fase:
         self.tempo_aviso += duracao
         self.fim_lentidao += duracao
         self.fim_efeito_queda += duracao
+        self.ataque.compensar_pausa(duracao)
 
     # desenha texto na tela
     def desenhar_texto(self, tela, texto, fonte, x, y, cor=(255, 255, 255)):
@@ -391,6 +397,10 @@ class Fase:
                     palavra = random.choice(self.palavras)
                     self.letras.append(Letra(self.velocidade_letras, palavra, False))
                 self.ultimo_spawn = tempo_atual
+
+            # professor aparece de vez em quando no topo e joga palavras proibidas no jogador
+            self.letras.extend(self.ataque.atualizar(tempo_atual, jogador, self.palavras_proibidas, self.velocidade_letras))
+            self.ataque.desenhar(tela)
 
             # Movimentação e coleta das palavras
             for letra in self.letras[:]:
