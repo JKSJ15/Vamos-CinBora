@@ -2,38 +2,81 @@ import pygame
 import random
 from classes.Professor import Professor
 from classes.PalavraArremessada import PalavraArremessada
-from constantes import (LARGURA_TELA, ATAQUE_ESPERA_MIN, ATAQUE_ESPERA_MAX, ATAQUE_AVISO,
-    ATAQUE_DURACAO, ATAQUE_INTERVALO_TIRO, ATAQUE_FATOR_VEL)
+from classes.Laser import Laser
+from classes.Parede import Parede
+from constantes import (LARGURA_TELA, ALTURA_TELA, ATAQUE_ESPERA_MIN, ATAQUE_ESPERA_MAX, ATAQUE_AVISO,
+    ATAQUE_DURACAO, ATAQUE_INTERVALO_TIRO, ATAQUE_FATOR_VEL, LASER_INTERVALO, LASER_POR_ONDA,
+    LASER_ESPESSURA, LASER_TEXTOS, PAREDE_INTERVALO, PAREDE_FATOR_VEL)
+
+ALTURA_HUD = 50
 
 
-# professor que aparece no centro do topo durante o desafio e joga palavras proibidas no jogador
-# ciclo: "escondido" -> "aviso" (1 s parado) -> "atirando" (7 s) -> "escondido" de novo
+# professor que aparece no centro do topo durante o desafio; cada um ataca de um jeito:
+#   fase 1 (Stefan): "laser"  -> faixas da tela ficam marcadas e depois viram laser
+#   fase 2 (Márcio): "parede" -> fileiras de palavras proibidas com um buraco para passar
+#   fase 3 (Nivan):  "tiros"  -> palavras proibidas jogadas na direção do jogador
+# ciclo: "escondido" -> "aviso" (1 s parado) -> "atacando" (7 s) -> "escondido" de novo
 class AtaqueProfessor:
     def __init__(self, nome_professor):
         self.professor = Professor(LARGURA_TELA // 2, 0, nome_professor)
-        # logo abaixo da barra do HUD (que tem 50 px de altura)
+        # logo abaixo da barra do HUD
         self.professor.y = 60 + self.professor.imagem.get_height() // 2
         self.fonte = pygame.font.Font(None, 30)
+
+        if nome_professor == "STEFAN":
+            self.tipo = "laser"
+            self.intervalo = LASER_INTERVALO
+        elif nome_professor == "MARCIO":
+            self.tipo = "parede"
+            self.intervalo = PAREDE_INTERVALO
+        else:
+            self.tipo = "tiros"
+            self.intervalo = ATAQUE_INTERVALO_TIRO
+
         self.reiniciar()
 
-    # volta pro começo: professor escondido e sorteia quando ele vai aparecer
-    def reiniciar(self):
+    # professor sai de cena e sorteia quando vai aparecer de novo
+    def esconder(self):
         self.estado = "escondido"
         self.inicio_estado = pygame.time.get_ticks()
         self.espera = random.randint(ATAQUE_ESPERA_MIN, ATAQUE_ESPERA_MAX)
-        self.ultimo_tiro = 0
+
+    # volta tudo pro começo (início do desafio ou reinício)
+    def reiniciar(self):
+        self.esconder()
+        self.ultimo_ataque = 0
+        self.lasers = []
+        self.paredes = []
+
+    # nas fases 1 e 2, enquanto o professor está na tela, as palavras normais param de cair
+    def bloqueia_palavras(self):
+        return self.tipo != "tiros" and self.estado != "escondido"
 
     # empurra os tempos pra frente, para a pausa não contar
     def compensar_pausa(self, duracao):
         self.inicio_estado += duracao
-        self.ultimo_tiro += duracao
+        self.ultimo_ataque += duracao
+        for laser in self.lasers:
+            laser.compensar_pausa(duracao)
 
-    # ponto de onde saem as palavras (embaixo do professor)
+    # ponto de onde saem as palavras dos tiros (embaixo do professor)
     def origem_tiro(self):
         rect = self.professor.pegar_reacao()
         return (rect.centerx, rect.bottom)
 
-    # atualiza o ataque e devolve a lista de palavras arremessadas neste frame
+    # cria uma onda de lasers em faixas sorteadas (horizontais ou verticais)
+    def criar_lasers(self, tempo_atual):
+        for _ in range(LASER_POR_ONDA):
+            texto = random.choice(LASER_TEXTOS)
+            if random.random() < 0.5:
+                y = random.randint(ALTURA_HUD, ALTURA_TELA - LASER_ESPESSURA)
+                rect = pygame.Rect(0, y, LARGURA_TELA, LASER_ESPESSURA)
+            else:
+                x = random.randint(0, LARGURA_TELA - LASER_ESPESSURA)
+                rect = pygame.Rect(x, ALTURA_HUD, LASER_ESPESSURA, ALTURA_TELA - ALTURA_HUD)
+            self.lasers.append(Laser(rect, texto, tempo_atual))
+
+    # atualiza o ataque; devolve a lista de palavras arremessadas neste frame (só na fase 3)
     def atualizar(self, tempo_atual, jogador, palavras_proibidas, velocidade):
         novas = []
         tempo_no_estado = tempo_atual - self.inicio_estado
@@ -45,23 +88,55 @@ class AtaqueProfessor:
 
         elif self.estado == "aviso":
             if tempo_no_estado >= ATAQUE_AVISO:
-                self.estado = "atirando"
+                self.estado = "atacando"
                 self.inicio_estado = tempo_atual
-                self.ultimo_tiro = tempo_atual - ATAQUE_INTERVALO_TIRO  # o primeiro tiro sai na hora
+                self.ultimo_ataque = tempo_atual - self.intervalo  # o primeiro ataque sai na hora
 
-        elif self.estado == "atirando":
+        elif self.estado == "atacando":
             if tempo_no_estado >= ATAQUE_DURACAO:
-                self.reiniciar()
-            elif tempo_atual - self.ultimo_tiro >= ATAQUE_INTERVALO_TIRO:
-                alvo = pygame.Rect(jogador.pegar_reacao()).center  # onde o jogador está AGORA
-                palavra = random.choice(palavras_proibidas)
-                novas.append(PalavraArremessada(velocidade * ATAQUE_FATOR_VEL, palavra, self.origem_tiro(), alvo))
-                self.ultimo_tiro = tempo_atual
+                self.esconder()
+            elif tempo_atual - self.ultimo_ataque >= self.intervalo:
+                self.ultimo_ataque = tempo_atual
+                if self.tipo == "tiros":
+                    alvo = pygame.Rect(jogador.pegar_reacao()).center  # onde o jogador está AGORA
+                    palavra = random.choice(palavras_proibidas)
+                    novas.append(PalavraArremessada(velocidade * ATAQUE_FATOR_VEL, palavra, self.origem_tiro(), alvo))
+                elif self.tipo == "laser":
+                    self.criar_lasers(tempo_atual)
+                else:
+                    self.paredes.append(Parede(palavras_proibidas, velocidade * PAREDE_FATOR_VEL))
+
+        # paredes e lasers que já estão na tela terminam o caminho mesmo depois que o professor sai
+        for parede in self.paredes[:]:
+            parede.mover()
+            if parede.saiu_da_tela():
+                self.paredes.remove(parede)
+        for laser in self.lasers[:]:
+            if laser.acabou(tempo_atual):
+                self.lasers.remove(laser)
 
         return novas
 
-    # desenha o professor (e o balão de aviso, se for o caso)
-    def desenhar(self, tela):
+    # vê se algum laser ou parede acertou o jogador neste frame
+    # devolve "laser", "parede" ou None
+    def checar_dano(self, jogador, tempo_atual):
+        rect_jogador = pygame.Rect(jogador.pegar_reacao())
+        dano = None
+        for laser in self.lasers:
+            if laser.acertou_jogador(rect_jogador, tempo_atual):
+                dano = "laser"
+        for parede in self.paredes:
+            if parede.acertou_jogador(rect_jogador):
+                dano = "parede"
+        return dano
+
+    # desenha lasers, paredes, o professor e o balão de aviso
+    def desenhar(self, tela, tempo_atual):
+        for laser in self.lasers:
+            laser.desenhar(tela, tempo_atual)
+        for parede in self.paredes:
+            parede.desenhar(tela)
+
         if self.estado == "escondido":
             return
 
