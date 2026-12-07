@@ -583,7 +583,9 @@ class Fase:
 
             # aviso embaixo dos corações do HUD por 1 segundo
             if self.texto_aviso != "" and tempo_atual - self.tempo_aviso < 1000:
-                self.desenhar_texto(tela, self.texto_aviso, self.fonte, tela.get_width() - 190, 60, (255, 120, 120))
+                largura_aviso = self.fonte.size(self.texto_aviso)[0]
+                x_aviso = tela.get_width() - largura_aviso - 30   # alinhado pela direita, dentro da tela
+                self.desenhar_texto_com_fundo(tela, self.texto_aviso, self.fonte, x_aviso, 65, (255, 120, 120))
 
         # ESTADO 5: DIÁLOGO PÓS FASE
         elif self.estado == "dialogo pos fase":
