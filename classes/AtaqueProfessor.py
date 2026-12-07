@@ -6,7 +6,8 @@ from classes.Laser import Laser
 from classes.Parede import Parede
 from constantes import (LARGURA_TELA, ALTURA_TELA, ATAQUE_ESPERA_MIN, ATAQUE_ESPERA_MAX, ATAQUE_AVISO,
     ATAQUE_DURACAO, ATAQUE_INTERVALO_TIRO, ATAQUE_FATOR_VEL, LASER_INTERVALO, LASER_POR_ONDA,
-    LASER_ESPESSURA, LASER_TEXTOS, PAREDE_INTERVALO, PAREDE_FATOR_VEL)
+    LASER_ESPESSURA, LASER_TEXTOS, PAREDE_INTERVALO, PAREDE_FATOR_VEL,
+    ATAQUE_PRIMEIRA_MIN, ATAQUE_PRIMEIRA_MAX)
 
 ALTURA_HUD = 50
 
@@ -44,6 +45,8 @@ class AtaqueProfessor:
     # volta tudo pro começo (início do desafio ou reinício)
     def reiniciar(self):
         self.esconder()
+        # a primeira aparição é mais cedo, pra ninguém passar de fase sem ver o professor
+        self.espera = random.randint(ATAQUE_PRIMEIRA_MIN, ATAQUE_PRIMEIRA_MAX)
         self.ultimo_ataque = 0
         self.lasers = []
         self.paredes = []

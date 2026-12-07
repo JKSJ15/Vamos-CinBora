@@ -85,13 +85,15 @@ DURACAO_RELOGIO = 4000  # 4 segundos
 FATOR_RELOGIO = 0.5    # pela metade
 
 # ATAQUE DO PROFESSOR ----------------------
-ATAQUE_ESPERA_MIN = 15000      # aparece depois de 15 a 25 segundos (sorteado)
-ATAQUE_ESPERA_MAX = 25000
+ATAQUE_PRIMEIRA_MIN = 6000     # primeira aparição em cada desafio: entre 6 e 10 segundos
+ATAQUE_PRIMEIRA_MAX = 10000
+ATAQUE_ESPERA_MIN = 12500      # aparições seguintes: entre 12,5 e 20 segundos (sorteado)
+ATAQUE_ESPERA_MAX = 20000
 ATAQUE_AVISO = 1000            # fica 1 segundo avisando antes de atacar
-ATAQUE_DURACAO = 7000          # ataca durante 7 segundos
+ATAQUE_DURACAO = 10000         # ataca durante 10 segundos
 
 # fase 3 (Nivan): tiros
-ATAQUE_INTERVALO_TIRO = 1000    # uma palavra a cada 1 segundo
+ATAQUE_INTERVALO_TIRO = 900    # uma palavra a cada 0,9 segundos
 ATAQUE_FATOR_VEL = 1.0         # velocidade da palavra arremessada (1.0 = igual às que caem)
 
 # fase 1 (Stefan): lasers
@@ -103,9 +105,9 @@ LASER_ATIVO = 400              # o laser fica ligado por 0,4 segundo
 LASER_TEXTOS = ["SyntaxError", "Wrong Answer", "Compile Error", "Timeout"]
 
 # fase 2 (Márcio): paredes
-PAREDE_INTERVALO = 2000        # uma parede a cada 2 segundos
+PAREDE_INTERVALO = 1100        # uma parede a cada 1,1 segundo
 PAREDE_BURACO = 200            # largura do buraco em pixels
-PAREDE_FATOR_VEL = 0.6         # paredes caem mais devagar que as palavras normais
+PAREDE_FATOR_VEL = 1           # mesma velocidade das palavras normais
 
 # FASE 2 (Grad 5) ----------------------
 TILE = 16
