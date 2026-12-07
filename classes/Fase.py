@@ -183,6 +183,20 @@ class Fase:
         self.fim_efeito_queda += duracao
         self.ataque.compensar_pausa(duracao)
 
+    # tira 1 vida do jogador (palavra proibida, parede ou laser); sem vidas = derrota
+    def perder_vida(self):
+        self.vidas -= 1
+
+        if self.audio is not None:
+            if self.vidas <= 0:
+                self.audio.sem_vida.play()
+            else:
+                self.audio.proibida.play()
+
+        if self.vidas <= 0:
+            self.sair_desafio()
+            self.estado = "derrota"
+
     # desenha texto na tela
     def desenhar_texto(self, tela, texto, fonte, x, y, cor=(255, 255, 255)):
         imagem = fonte.render(texto, True, cor)
@@ -379,7 +393,7 @@ class Fase:
             tempo_atual = pygame.time.get_ticks()
 
             # Gerar palavras, coração, sapato, raio ou relógio aleatoriamente
-            if tempo_atual - self.ultimo_spawn >= self.intervalo_spawn:
+            if not self.ataque.bloqueia_palavras() and tempo_atual - self.ultimo_spawn >= self.intervalo_spawn:
                 sorteio = random.random()
                 limite = CHANCE_CORACAO
                 if sorteio < limite:
@@ -398,9 +412,16 @@ class Fase:
                     self.letras.append(Letra(self.velocidade_letras, palavra, False))
                 self.ultimo_spawn = tempo_atual
 
-            # professor aparece de vez em quando no topo e joga palavras proibidas no jogador
+            # professor aparece de vez em quando no topo e ataca (lasers, paredes ou tiros)
             self.letras.extend(self.ataque.atualizar(tempo_atual, jogador, self.palavras_proibidas, self.velocidade_letras))
-            self.ataque.desenhar(tela)
+            self.ataque.desenhar(tela, tempo_atual)
+
+            # laser ou parede acertou o jogador: perde 1 vida (parede conta como palavra proibida)
+            dano = self.ataque.checar_dano(jogador, tempo_atual)
+            if dano == "parede":
+                self.estatisticas["palavras_proibidas"] += 1
+            if dano is not None:
+                self.perder_vida()
 
             # Movimentação e coleta das palavras
             for letra in self.letras[:]:
@@ -416,17 +437,7 @@ class Fase:
                     if letra.proibida:
                         # pegou palavra proibida: perde 1 vida
                         self.estatisticas["palavras_proibidas"] += 1
-                        self.vidas -= 1
-
-                        if self.audio is not None:
-                            if self.vidas <= 0:
-                                self.audio.sem_vida.play()
-                            else:
-                                self.audio.proibida.play()
-
-                        if self.vidas <= 0:
-                            self.sair_desafio()
-                            self.estado = "derrota"
+                        self.perder_vida()
                     else:
                         # pegou palavra permitida: conta ponto
                         self.estatisticas["palavras_permitidas"] += 1
