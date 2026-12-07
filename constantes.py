@@ -84,6 +84,14 @@ CHANCE_RELOGIO = 0.05  # 5%
 DURACAO_RELOGIO = 4000  # 4 segundos
 FATOR_RELOGIO = 0.5    # pela metade
 
+# ATAQUE DO PROFESSOR ----------------------
+ATAQUE_ESPERA_MIN = 15000      # aparece depois de 15 a 25 segundos (sorteado)
+ATAQUE_ESPERA_MAX = 25000
+ATAQUE_AVISO = 1000            # fica 1 segundo avisando antes de atirar
+ATAQUE_DURACAO = 7000          # atira durante 7 segundos
+ATAQUE_INTERVALO_TIRO = 1000    # uma palavra a cada 0,8 segundo
+ATAQUE_FATOR_VEL = 1.0         # velocidade da palavra arremessada (1.0 = igual às que caem)
+
 # FASE 2 (Grad 5) ----------------------
 TILE = 16
 COLS = 18
