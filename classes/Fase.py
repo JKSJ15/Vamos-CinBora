@@ -360,6 +360,8 @@ class Fase:
                     self.indice_dialogo = 0
                     self.iniciar_fala()
                     self.estado = "dialogo"
+            else:
+                self.desenhar_texto_com_fundo(tela, "Vá até o professor", self.fonte, 350, 550, (255, 255, 255))
 
         # ESTADO 3: DIÁLOGO
         elif self.estado == "dialogo":
