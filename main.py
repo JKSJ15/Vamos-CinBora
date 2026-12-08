@@ -218,6 +218,8 @@ def main():
                     if menu_pausa.pediu_pausa(eventos):
                         menu_pausa.abrir(tela)
                         pygame.mixer.music.pause()
+                        audio.laser.stop()
+                        fase_atual.ataque.laser_tocando = False
                         audio.clique.play()
                         estado_jogo = "pausado"
                     else:
