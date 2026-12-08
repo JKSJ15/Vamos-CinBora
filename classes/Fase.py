@@ -55,6 +55,10 @@ class Fase:
         self.ocultar_jogador = False
         self.desafio_ui = None
 
+        # textos e caixas de diálogo são adiados para serem desenhados depois do jogador
+        self.adiando_ui = False
+        self.fila_ui = []
+
         # Configuração de cada fase
         if numero_fase == 1:
             self.meta_fase = 10
@@ -207,6 +211,10 @@ class Fase:
     # desenha texto com um retângulo de fundo atrás
     def desenhar_texto_com_fundo(self, tela, texto, fonte, x, y, cor_texto=(255, 255, 255),
                                  cor_fundo=(20, 20, 40), margem=10):
+        if self.adiando_ui:
+            self.fila_ui.append(lambda: self.desenhar_texto_com_fundo(
+                tela, texto, fonte, x, y, cor_texto, cor_fundo, margem))
+            return
         imagem = fonte.render(texto, True, cor_texto)
         fundo = pygame.Rect(x - margem, y - margem,
                             imagem.get_width() + margem * 2,
@@ -238,6 +246,9 @@ class Fase:
 
     # desenha caixa de texto
     def desenhar_caixa(self, tela, texto, limite=None):
+        if self.adiando_ui:
+            self.fila_ui.append(lambda: self.desenhar_caixa(tela, texto, limite))
+            return
         largura = 700
         altura = 100
         x = (tela.get_width() - largura) // 2
@@ -313,6 +324,8 @@ class Fase:
     # inicio da fase
     def iniciar(self, tela, teclas, jogador, eventos):
         avancar = False
+        self.adiando_ui = True
+        self.fila_ui = []
         tela.fill((0, 0, 0))
 
         # garante que ao sair do desafio a UI especial seja removida
@@ -363,7 +376,7 @@ class Fase:
                     self.iniciar_fala()
                     self.estado = "dialogo"
             else:
-                self.desenhar_texto_com_fundo(tela, "Vá até o professor", self.fonte, 350, 550, (255, 255, 255))
+                self.desenhar_texto_com_fundo(tela, "Converse com o professor!", self.fonte, 350, 550, (255, 255, 255))
 
         # ESTADO 3: DIÁLOGO
         elif self.estado == "dialogo":
@@ -673,7 +686,14 @@ class Fase:
                 self.vidas = self.vidas_inicio
                 self.reinicios = REINICIOS
 
-        # Desenhar jogador por último (exceto durante o diálogo pós-fase)
+        # Desenhar o jogador (exceto durante o diálogo pós-fase)
         if not self.ocultar_jogador and self.estado != "dialogo pos fase":
             jogador.desenhar(tela)
+
+        # caixas de diálogo e textos ficam na camada acima do jogador
+        self.adiando_ui = False
+        for desenhar in self.fila_ui:
+            desenhar()
+        self.fila_ui = []
+
         return avancar
