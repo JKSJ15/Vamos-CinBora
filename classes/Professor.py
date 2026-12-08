@@ -2,7 +2,7 @@ import pygame
 from constantes import DIALOGO_FASE1, DIALOGO_FASE2, DIALOGO_FASE3
 from uteis.pegarReacao import pegarReacao
 from professores.stefan import Professor as SpriteStefan
-from professores.marcio import Treinador35Anos as SpriteMarcio
+from professores.marcio import Treinador35AnosOculos as SpriteMarcio
 from professores.nivan import ProfessorJovem as SpriteNivan
 
 # mesma escala das skins do jogador (carregar_skin(indice, 4)), pra ficarem do mesmo tamanho
@@ -22,7 +22,8 @@ class Professor(pegarReacao):
         if self.nome == "STEFAN":
             sprite = SpriteStefan(0, 0, scale=ESCALA_PROFESSOR)
         elif self.nome == "MARCIO":
-            sprite = SpriteMarcio(0, 0, scale=ESCALA_PROFESSOR)
+            # skin nova tem o dobro de resolução (32x48), então usa metade da escala
+            sprite = SpriteMarcio(0, 0, scale=ESCALA_PROFESSOR // 2)
         else:
             sprite = SpriteNivan(0, 0, scale=ESCALA_PROFESSOR)
         return sprite.image_right
