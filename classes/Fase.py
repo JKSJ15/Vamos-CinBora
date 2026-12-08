@@ -84,7 +84,7 @@ class Fase:
             self.dialogo_pos_fase = DIALOGO_POS_FASE3
 
         # professor que aparece no topo durante o desafio jogando palavras proibidas
-        self.ataque = AtaqueProfessor(self.professor.nome)
+        self.ataque = AtaqueProfessor(self.professor.nome, self.audio)
 
         # Controle dos estados
         self.estado = "entrada"
@@ -111,6 +111,8 @@ class Fase:
 
     # remove a interface do desafio para voltar à sala normal
     def sair_desafio(self):
+        self.audio.laser.stop()
+        self.ataque.laser_tocando = False
         self.desafio_ui = None
 
     # obtem nome do professor para usar nas falas
@@ -468,6 +470,8 @@ class Fase:
 
                             # transição de vitória (clarão branco) antes do diálogo pós-fase
                             if self.audio is not None:
+                                self.audio.laser.stop()
+                                self.ataque.laser_tocando = False
                                 self.audio.vitoria_fase.play()
                             if self.transicao is not None:
                                 self.transicao.iniciar("clarao", terminar_desafio)

@@ -16,6 +16,7 @@ class Audio:
         self.derrota = pygame.mixer.Sound("assets/sons/derrota.wav")
         self.transicao = pygame.mixer.Sound("assets/sons/transicao.wav")
         self.vitoria_fase = pygame.mixer.Sound("assets/sons/vitoria_fase.wav")
+        self.laser = pygame.mixer.Sound("assets/sons/laser.wav")
 
         self.permitida.set_volume(0.5)
         self.proibida.set_volume(0.8)
@@ -31,3 +32,4 @@ class Audio:
         self.derrota.set_volume(0.6)
         self.transicao.set_volume(0.6)
         self.vitoria_fase.set_volume(0.6)
+        self.laser.set_volume(0.8)

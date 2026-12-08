@@ -18,7 +18,9 @@ ALTURA_HUD = 50
 #   fase 3 (Nivan):  "tiros"  -> palavras proibidas jogadas na direção do jogador
 # ciclo: "escondido" -> "aviso" (1 s parado) -> "atacando" (7 s) -> "escondido" de novo
 class AtaqueProfessor:
-    def __init__(self, nome_professor):
+    def __init__(self, nome_professor, audio=None):
+        self.audio = audio
+        self.laser_tocando = False
         self.professor = Professor(LARGURA_TELA // 2, 0, nome_professor)
         # logo abaixo da barra do HUD
         self.professor.y = 60 + self.professor.imagem.get_height() // 2
@@ -78,6 +80,18 @@ class AtaqueProfessor:
                 x = random.randint(0, LARGURA_TELA - LASER_ESPESSURA)
                 rect = pygame.Rect(x, ALTURA_HUD, LASER_ESPESSURA, ALTURA_TELA - ALTURA_HUD)
             self.lasers.append(Laser(rect, texto, tempo_atual))
+ 
+    # inicia e para o som do laser
+    def atualizar_som_laser(self, tempo_atual):
+        if self.audio is None or self.tipo != "laser":
+            return
+        laser_ativo = any(laser.ativo(tempo_atual) for laser in self.lasers)
+        if laser_ativo and not self.laser_tocando:
+            self.audio.laser.play()
+            self.laser_tocando = True
+        elif not laser_ativo and self.laser_tocando:
+            self.audio.laser.stop()
+            self.laser_tocando = False
 
     # atualiza o ataque; devolve a lista de palavras arremessadas neste frame (só na fase 3)
     def atualizar(self, tempo_atual, jogador, palavras_proibidas, velocidade):
@@ -118,6 +132,7 @@ class AtaqueProfessor:
             if laser.acabou(tempo_atual):
                 self.lasers.remove(laser)
 
+        self.atualizar_som_laser(tempo_atual)
         return novas
 
     # vê se algum laser ou parede acertou o jogador neste frame
