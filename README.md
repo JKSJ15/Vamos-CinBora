@@ -90,7 +90,7 @@ Cada fase começa com um diálogo com o professor da sala. Durante o desafio, o 
 
 Ao chegar ao E2, o estudante encontra o primeiro guardião (Stefan). Nessa etapa, Stefan só dará a aprovação ao estudante se ele conseguir coletar portas lógicas suficientes para criar uma APS.
 
-<img src="assets/imagens/fase1/inLobby_fase1.png" alt="descrição" width="45%"> <img src="assets/imagens/fase1/inGame_fase1.png" alt="descrição" width="45%">
+<img src="assets/imagens/fase1/inLobby_fase1.png" alt="lobby fase1" width="45%"> <img src="assets/imagens/fase1/inGame_fase1.png" alt="jogo fase1" width="45%">
 
 - **Permitidas:** `AND`, `OR`, `NOT`, `XOR`, `NAND`, `NOR`
 - **Proibidas:** `FLIP-FLOP`, `LATCH`, `MUX`, `DMUX`, `CLOCK`, `DECODER`
@@ -98,13 +98,13 @@ Ao chegar ao E2, o estudante encontra o primeiro guardião (Stefan). Nessa etapa
 - **Boss:** Stefan *(dificuldade: fácil)*
 - **Ataque — lasers:** faixas da tela (horizontais ou verticais) ficam marcadas por 1 segundo e depois viram laser. Fique fora delas!
 
-    <img src="assets/imagens/fase1/especialFase1.png" alt="descrição" width="45%"> 
+    <img src="assets/imagens/fase1/especialFase1.png" alt="especial guardiao1" width="45%"> 
 
 ### Fase 2 — Grad 5: O Desafio da Programação
 
 O segundo guardião (Márcio) testa se você domina as estruturas básicas de programação. Nessa etapa, será necessário coletar comandos em python permitidos para resolver uma lista no dikastis.
 
-<img src="assets/imagens/fase2/lobbyFase2.png" alt="descrição" width="45%"> <img src="assets/imagens/fase2/inGame_fase2.png" alt="descrição" width="45%">
+<img src="assets/imagens/fase2/lobbyFase2.png" alt="lobby fase2" width="45%"> <img src="assets/imagens/fase2/inGame_fase2.png" alt="no jogo fase2" width="45%">
 
 - **Permitidas:** `IF`, `ELSE`, `FOR`, `WHILE`, `DEF`, `PRINT`, `DICT`, `LIST`, `APPEND`
 - **Proibidas:** `BREAK`, `NONE`, `GLOBAL`, `CONTINUE`, `SETS`, `EXIT`, `EXCEPT`, `CLASSES`
@@ -112,13 +112,13 @@ O segundo guardião (Márcio) testa se você domina as estruturas básicas de pr
 - **Boss:** Márcio *(dificuldade: média)*
 - **Ataque — paredes:** fileiras de palavras proibidas descem com um buraco para você passar.
 
-  <img src="assets/imagens/fase2/especialFase2.png" alt="descrição" width="45%"> 
+  <img src="assets/imagens/fase2/especialFase2.png" alt="especial guardiao2" width="45%"> 
 
 ### Fase 3 — E1: A Saída Final
 
 Diante da saída, surge o guardião final (Navin), que é bastante conhecido pela sua baixa taxa de aprovação. Nessa etapa, o objetivo é passar por todos os assuntos da disciplina, evitando as distrações do guardião que fará de tudo para reprovar o estudante.
 
-<img src="assets/imagens/fase3/inLobby_fase3.png" alt="descrição" width="45%"> <img src="assets/imagens/fase3/inGame_fase3.png" alt="descrição" width="45%">
+<img src="assets/imagens/fase3/inLobby_fase3.png" alt="lobby fase3" width="45%"> <img src="assets/imagens/fase3/inGame_fase3.png" alt="jogo fase3" width="45%">
 
 - **Permitidas:** `FUNCAO`, `INDUCAO`, `CONJUNTOS`, `ARITMETICA`, `RELACOES`, `REFLEXIVA`, `SIMETRICA`
 - **Proibidas:** as palavras do próprio guardião
@@ -126,7 +126,7 @@ Diante da saída, surge o guardião final (Navin), que é bastante conhecido pel
 - **Boss final:** Navin *(dificuldade: difícil)*
 - **Ataque — tiros:** palavras proibidas são arremessadas **na direção do jogador**.
 
-    <img src="assets/imagens/fase3/especialFase3.png" alt="descrição" width="45%">
+    <img src="assets/imagens/fase3/especialFase3.png" alt="especial guardiao3" width="45%">
 
 > *"Ninguém sai daqui sem provar que merece."*
 
@@ -137,14 +137,14 @@ Após derrotar o último guardião, as portas do CIn finalmente se abrem. O estu
 
 **Você sobreviveu ao CIn!** 🎉
 
-  <img src="assets/imagens/resumoFinal_vitoria.png" alt="descrição" width="45%">
+  <img src="assets/imagens/resumoFinal_vitoria.png" alt="tela resumo na vitoria" width="45%">
 
 ### Derrota
 Infelizmente o estudante não conseguiu a desejada aprovação e ficou preso para sempre no Cin.
 
 **Você ficará para sempre no Cin!**
 
-  <img src="assets/imagens/resumoFinal_derrota.png" alt="descrição" width="45%">
+  <img src="assets/imagens/resumoFinal_derrota.png" alt="tela resumo na derrota" width="45%">
   
 ---
 
