@@ -176,21 +176,25 @@ INTERNAL_H = HEIGHT
 
 # PROFESSORES ----------------------
 DIALOGO_FASE1 = [
-    "Olá, boah tardih!",
-    "Aqui é onde você iniciará sua jornada",
-    "Hojê studaremos Verrilog e portas lóghicas",
-    "Pegue apenas as portas lóghicas, evite outras palavras",
-    "so, vamos coméçar, boa sorthi!"
+    "Olá, meu nome é Stefan!",
+    "Aqui é onde você iniciará sua jornada, na sala E2.",
+    "Durante a sua jornada, você não poderá cometer mais de 3 erros.",
+    "Caso contrário, ficará preso no Cin para sempre.",
+    "Hoje estudaremos Verilog e portas lógicas",
+    "Construa sua APS com as portas lógicas que você coletar, mas cuidado com as proibidas",
+    "Somente com a APS você conseguirá sair daqui!",
+    "so, vamos começar, boa sorte!"
     ]
 DIALOGO_FASE2 = [
     "Olá, meu nome é Márcio, seja bem-vindo à sala Grad 5!",
-    "Você deve fazer um desafio para conseguir a aprovação e sair daqui",
-    "Você deverá coletar os comandos permitidos e evitar os proibidos",
-    "Caso pegue mais de 3 proibidos, reprovará e ficará para sempre aqui",
+    "Sei que você já passou por desafios, mas aqui será diferente",
+    "Você deve fazer uma lista em Python para conseguir a aprovação e sair daqui",
+    "Para isso, utilize os comandos permitidos e evite os proibidos",
+    "Seu limite de erros continua sendo 3, então cuidado!",
     "Bom desafio! Talvez não tão bom..."]
 DIALOGO_FASE3 = [
     "Olá, Tablito! Achou que seria fácil assim?",
-    " Sua última FUNÇÃO é passar por mim, o temido Nivan! ",
+    "Sua última FUNÇÃO é passar por mim, o temido Nivan!",
     "Nessa fase, sua missão é coletar o CONJUNTO das palavras permitidas.",
     "As proibidas NÃO PERTENCEM a esse conjunto. Pegue uma e sua nota tende ao VAZIO.",
     "Use a LÓGICA: você passa SE E SOMENTE SE não errar.",
