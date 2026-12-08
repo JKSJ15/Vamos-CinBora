@@ -180,16 +180,16 @@ DIALOGO_FASE1 = [
     "Aqui é onde você iniciará sua jornada, na sala E2.",
     "Durante a sua jornada, você não poderá cometer mais de 3 erros.",
     "Caso contrário, ficará preso no Cin para sempre.",
-    "Hoje estudaremos Verilog e portas lógicas",
-    "Construa sua APS com as portas lógicas que você coletar, mas cuidado com as proibidas",
+    "Hoje, estudaremos Verilog e portas lógicas.",
+    "Construa sua APS com as portas lógicas que você coletar, mas cuidado com as proibidas.",
     "Somente com a APS você conseguirá sair daqui!",
     "so, vamos começar, boa sorte!"
     ]
 DIALOGO_FASE2 = [
     "Olá, meu nome é Márcio, seja bem-vindo à sala Grad 5!",
-    "Sei que você já passou por desafios, mas aqui será diferente",
-    "Você deve fazer uma lista em Python para conseguir a aprovação e sair daqui",
-    "Para isso, utilize os comandos permitidos e evite os proibidos",
+    "Sei que você já passou por desafios, mas aqui será diferente.",
+    "Você deve fazer uma lista em Python para conseguir a aprovação e sair daqui.",
+    "Para isso, utilize os comandos permitidos e evite os proibidos.",
     "Seu limite de erros continua sendo 3, então cuidado!",
     "Bom desafio! Talvez não tão bom..."]
 DIALOGO_FASE3 = [
@@ -211,7 +211,7 @@ DIALOGO_POS_FASE1 = [
     ]
 DIALOGO_POS_FASE2 = [
     "Muito bem! coletou o suficiente.",
-    "Agora você já tem os conhecimentos em python necessários para avançar"
+    "Agora, você já tem os conhecimentos em Python necessários para avançar"
     ]
 DIALOGO_POS_FASE3 = [
     "Sinceramente...",
