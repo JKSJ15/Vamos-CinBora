@@ -214,8 +214,8 @@ DIALOGO_POS_FASE2 = [
     "Agora, você já tem os conhecimentos em Python necessários para avançar"
     ]
 DIALOGO_POS_FASE3 = [
-    "Sinceramente...",
-    "Não esperava essa sua incrível agilidade",
-    "Enfim, você conseguiu ser aprovado.",
-    "Muito bem..."
+    "Uau, aluno!",
+    "Grande desafio superado.",
+    "Você conseguiu a tão desejada aprovação.",
+    "Parabéns por fazer o mínimo!"
 ]
