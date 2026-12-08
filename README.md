@@ -1,128 +1,219 @@
-# Jogo-IP
-Projeto final da disciplina de Introdução a programação do centro de informática (Cin).
-Projetos IP
-O projeto das disciplinas de Introdução à Programação é uma oportunidade de integrar, a
-partir de esforço direcionado e com um resultado focado, os conteúdos vistos durante o
-semestre. Além disso, proporciona a valiosa experiência de trabalhar em grupo, resolvendo
-problemas de maneira colaborativa.
-⚠️ Vocês terão que preencher várias informações em uma planilha desde o início do
-projeto até a conclusão. No texto abaixo, vocês encontrarão informações específicas sobre
-tal preenchimento. Os links para as planilhas são:
-* Planilha CC/IA
-* Planilha EC
-* Planilha SI
+# 🎓 Vamos CinBora
+
+> **Introdução à Programação 26.2 — Grupo 12**
+
+Após um semestre inteiro enfrentando listas de exercícios, provas, APSs e inúmeras noites sem dormir, um estudante descobre que está preso dentro do Centro de Informática (CIn). Seu objetivo é simples: **ser aprovado e finalmente voltar para casa**.
+
+Só que os professores mais temidos da graduação transformaram a aprovação em uma sequência de desafios. Para conquista-la, o aluno atravessará diferentes salas do CIn coletando palavras das disciplinas estudadas, desviando das palavras proibidas e sobrevivendo aos ataques dos professores.
+
 ---
-# Tema
-Nesta edição, foi estabelecido um tema orientador que permitirá à equipe trabalhar com o
-conceito de Orientação a Objetos. Os requisitos são simples, porém devem ser
-implementados obrigatoriamente.
-Requisitos Mínimos: O grupo será responsável por criar um sistema interativo
-em um ambiente 2D, no qual o usuário controla um objeto com a finalidade de coletar
-outros objetos dispostos na tela. Deverão ser incluídos no mínimo três tipos distintos de
-objetos coletáveis. O sistema deverá manter um registro da quantidade de
-objetos coletados para cada tipo e exibirá essas informações ao usuário. Além disso,
-o projeto deverá ser estruturado com base na Orientação a Objetos.
-Tradicionalmente, as equipes têm usado o PyGame.
 
-# Desenvolvimento
-* O projeto deverá ser desenvolvido exclusivamente usando a linguagem de
-programação Python.
-* Os grupos deverão pesquisar ferramentas, frameworks e bibliotecas mais
-adequados ao tema escolhido e integrá-los na solução final. O uso de cada
-elemento escolhido deverá ser justificado no relatório final.
-* O projeto deve ser implementado em grupo, respeitando o limite de 5 a 6
-integrantes.
+## 📋 Sumário
 
-* Grupos poderão ter integrantes a mais apenas com autorização de um dos
-professores. Equipes com 5 integrantes poderão receber um integrante
-adicional se for necessário conseguir um grupo para um aluno.
-Eventualmente, isto também pode acontecer com equipes com 6 integrantes.
-* As informações de cada grupo deverão ser registradas na planilha, na aba “Equipes”
-(olhar início deste documento)
+- [Como jogar](#-como-jogar)
+- [Regras principais](#-regras-principais)
+- [Itens especiais](#-itens-especiais)
+- [Fases](#-fases)
+- [Arquitetura do projeto](#-arquitetura-do-projeto)
+- [Bibliotecas utilizadas](#-bibliotecas-utilizadas)
+- [Conceitos da disciplina aplicados](#-conceitos-da-disciplina-aplicados)
+- [Desafios enfrentados](#-desafios-enfrentados)
+- [Equipe](#-equipe)
 
-# Acompanhamentos e Checkpoints
-No horário das aulas definidas no cronograma da disciplina, serão feitos checkpoints
-(presenciais e remotos no discord).
-Nos checkpoints, todos os membros da equipe devem estar presentes.
-Antes de cada checkpoint, cada grupo deve atualizar a planilha, na aba
-“Checkpoints” (olhar o início deste documento), sobre o que foi feito desde o último
-checkpoint, os próximos passos e as dificuldades encontradas.
-Os grupos que não responderem às questões na planilha e/ou não participarem do
-checkpoint presencial serão penalizados no critério “Evolução e Desenvolvimento do
-Projeto”.
+---
 
-# Apresentação
-* A apresentação dos projetos ocorrerá de forma presencial, na data e no
-horário marcados no cronograma da disciplina.
-* Todos os membros do grupo devem apresentar.
-* Os grupos deverão elaborar um documento no Google Slides (ou equivalente) para
-a apresentação.
-* Os tópicos da apresentação devem seguir os tópicos do relatório, porém,
-apresentados de forma sucinta como slides.
-* O template disponibilizado através deste link deve ser utilizado para a criação da
-apresentação (cada grupo pode formatar os slides da maneira que desejar, contando que os
-tópicos abordados sejam os exigidos).
-* O sistema deve ser executado durante a apresentação para demonstrar seu
-funcionamento.
-* A duração da apresentação de cada grupo deverá ser de, no máximo, 8 minutos.
+## 🎮 Como jogar
 
-# Entregas
-Para realização da entrega, os grupos deverão preencher a planilha com os links 
-* 1) do repositório github (uso obrigatório), 
-* 2) do relatório
-* 3) da apresentação de slides, até a data da apresentação. Após o deadline, a edição das planilhas serão desabilitadas,
-então, não se atrasem.
-## 1) Repositório github com código-fonte
-* Código fonte do projeto com:
-* Instruções de como o projeto deve ser rodado;
-* Capturas de tela do sistema funcionando para compor a galeria de projetos
+### Requisitos
 
-## 2) Relatório
-O relatório deve ser entregue em PDF ou no próprio README.md do repositório (caso seja
-usado o github) e deverá conter os seguintes pontos:
-* Título do projeto e membros da equipe;
-* A descrição da arquitetura do projeto, explicando como o código foi organizado;
-* As capturas de tela do sistema funcionando para compor a galeria de projetos
-* As ferramentas, bibliotecas, frameworks utilizados com as respectivas
-justificativas para o uso;
-* A divisão de trabalho dentro do grupo (quem fez o quê);
-* Os conceitos que foram apresentados durante a disciplina e utilizados no projeto
-(indicando onde foram usados);
-* Os desafios e erros enfrentados no decorrer do projeto e as lições aprendidas.
-Para tanto, respondam às seguintes perguntas:
-* Qual foi o maior erro cometido durante o projeto? Como vocês lidaram com
-ele?
-* Qual foi o maior desafio enfrentado durante o projeto? Como vocês lidaram
-com ele?
-* Quais as lições aprendidas durante o projeto?
+- Python 3.8+
+- pygame
 
-## 3) Slides da apresentação
-Os slides da apresentação deverão ser compartilhados com os professores.
+### Instalação e execução
 
-Avaliação e Pontuação
-A avaliação do projeto levará em conta:
-* O processo de desenvolvimento e evolução do projeto;
-* O funcionamento e a qualidade do software final;
+```bash
+# 1. Clone o repositório
+git clone "https://github.com/JKSJ15/Vamos-CinBora"
+cd Jogo-IP
 
-* A entrega e a qualidade do relatório;
-* A organização e qualidade da apresentação.
-Como combinado no início do período, o projeto é obrigatório e equivale a 34% da nota da
-disciplina.
-E cada aluno avaliará seus colegas de grupo em uma avaliação 360
-o
-.
+# 2. Instale a dependência
+pip install pygame
 
-# Informações Adicionais
-* Galeria de projetos anteriores
-Dicas e sugestões para o processo
-⚠ Comecem implementando os requisitos mínimos. Com o mínimo
-garantido, só assim, comecem a incrementar as features.
-* Canal de comunicação (ex: Whatsapp, Discord, Slack)
-* Gerenciamento do conhecimento (ex: Notion, Google Docs)
-* Adicionar todas as informações em um lugar só
-* Registrar todas as decisões tomadas pelo grupo
-* Gerenciamento das tarefas (ex: Trello, Notion, Git Projects)
-* Sugestão: dividir em Backlog, Sprint, ToDo, Doing, Done
-* Repositório do código
-○ Sugestão: no github, uma branch para cada feature, pull requests e reuniões
-de merge
+# 3. Execute o jogo
+python main.py
+```
+
+### Controles
+
+| Ação | Comando |
+|------|---------|
+| Mover o personagem | Teclado (teclas de direção) |
+| Pausar o jogo | `ESC` ou clique na engrenagem |
+| Navegar nos menus | Mouse ou Teclado (teclas de direção) |
+
+No menu de pausa é possível continuar, reiniciar a partida ou voltar ao menu inicial.
+
+---
+
+## 📜 Regras principais
+
+- O jogador começa com **3 corações (vidas)** para toda a campanha e tem **apenas 1 reinício por fase**.
+- Cada fase tem palavras **permitidas** e **proibidas**.
+- Coletar uma palavra **proibida** faz perder **1 vida**.
+- Se todas as vidas acabarem e o reinício já tiver sido usado, o estudante ficará **preso no CIn para sempre** (tela de reprovação).
+- É possível recuperar vidas coletando o item **coração**.
+- As vidas restantes de uma fase são levadas para a seguinte.
+- Concluindo as 3 fases, o jogador escapa do CIn sendo aprovado.
+
+---
+
+## ✨ Itens especiais
+
+Além das palavras, surgem itens com efeitos temporários. Quando um novo efeito é ativado, ele **substitui o anterior**.
+
+| Item | Efeito | Chance de surgimento |
+|------|--------|:--------------------:|
+| ❤️ Coração | Recupera 1 vida do jogador | 8% |
+| ⚡ Raio | Aumenta a velocidade de queda dos itens em 80% por 4 s | 15% |
+| ⏱️ Relógio | Reduz a velocidade de queda dos itens pela metade por 4 s | 5% |
+| 👟 Sapato | Reduz a velocidade de movimentação do jogador pela metade por 4 s | 10% |
+
+Além disso, cada palavra que cai tem **30% de chance** de ser proibida.
+
+---
+
+## 🏫 Fases
+
+Cada fase começa com um diálogo com o professor da sala. Durante o desafio, o professor **aparece de tempos em tempos** (primeira aparição entre 6 e 10 s; as seguintes entre 12,5 e 20 s), avisa com um balão de **"Atenção!"** por 1 segundo e ataca por 10 segundos.
+
+### Fase 1 — E2: O Andar das APSs
+
+Ao chegar ao E2, o estudante encontra o primeiro guardião (Stefan). Nessa etapa, Stefan só dará a aprovação ao estudante se ele conseguir coletar portas lógicas suficientes para criar uma APS.
+
+<img src="assets/imagens/fase1/inLobby_fase1.png" alt="descrição" width="45%"> <img src="assets/imagens/fase1/inGame_fase1.png" alt="descrição" width="45%">
+
+- **Permitidas:** `AND`, `OR`, `NOT`, `XOR`, `NAND`, `NOR`
+- **Proibidas:** `FLIP-FLOP`, `LATCH`, `MUX`, `DMUX`, `CLOCK`, `DECODER`
+- **Objetivo:** coletar **10 portas lógicas** para completar a APS
+- **Boss:** Stefan *(dificuldade: fácil)*
+- **Ataque — lasers:** faixas da tela (horizontais ou verticais) ficam marcadas por 1 segundo e depois viram laser. Fique fora delas!
+
+    <img src="assets/imagens/fase1/especialFase1.png" alt="descrição" width="45%"> 
+
+### Fase 2 — Grad 5: O Desafio da Programação
+
+O segundo guardião (Márcio) testa se você domina as estruturas básicas de programação. Nessa etapa, será necessário coletar comandos em python permitidos para resolver uma lista no dikastis.
+
+<img src="assets/imagens/fase2/lobbyFase2.png" alt="descrição" width="45%"> <img src="assets/imagens/fase2/inGame_fase2.png" alt="descrição" width="45%">
+
+- **Permitidas:** `IF`, `ELSE`, `FOR`, `WHILE`, `DEF`, `PRINT`, `DICT`, `LIST`, `APPEND`
+- **Proibidas:** `BREAK`, `NONE`, `GLOBAL`, `CONTINUE`, `SETS`, `EXIT`, `EXCEPT`, `CLASSES`
+- **Objetivo:** coletar **20 comandos permitidos**, evitando os proibidos
+- **Boss:** Márcio *(dificuldade: média)*
+- **Ataque — paredes:** fileiras de palavras proibidas descem com um buraco para você passar.
+
+  <img src="assets/imagens/fase2/especialFase2.png" alt="descrição" width="45%"> 
+
+### Fase 3 — E1: A Saída Final
+
+Diante da saída, surge o guardião final (Navin), que é bastante conhecido pela sua baixa taxa de aprovação. Nessa etapa, o objetivo é passar por todos os assuntos da disciplina, evitando as distrações do guardião que fará de tudo para reprovar o estudante.
+
+<img src="assets/imagens/fase3/inLobby_fase3.png" alt="descrição" width="45%"> <img src="assets/imagens/fase3/inGame_fase3.png" alt="descrição" width="45%">
+
+- **Permitidas:** `FUNCAO`, `INDUCAO`, `CONJUNTOS`, `ARITMETICA`, `RELACOES`, `REFLEXIVA`, `SIMETRICA`
+- **Proibidas:** as palavras do próprio guardião
+- **Objetivo:** coletar **30 palavras permitidas**, administrando os efeitos dos itens especiais
+- **Boss final:** Navin *(dificuldade: difícil)*
+- **Ataque — tiros:** palavras proibidas são arremessadas **na direção do jogador**.
+
+    <img src="assets/imagens/fase3/especialFase3.png" alt="descrição" width="45%">
+
+> *"Ninguém sai daqui sem provar que merece."*
+
+### Final
+
+### Vitória
+Após derrotar o último guardião, as portas do CIn finalmente se abrem. O estudante corre para fora, respira aliviado e percebe que sobreviveu ao semestre.
+
+**Você sobreviveu ao CIn!** 🎉
+
+  <img src="assets/imagens/resumoFinal_vitoria.png" alt="descrição" width="45%">
+
+### Derrota
+Infelizmente o estudante não conseguiu a desejada aprovação e ficou preso para sempre no Cin.
+
+**Você ficará para sempre no Cin!**
+
+  <img src="assets/imagens/resumoFinal_derrota.png" alt="descrição" width="45%">
+  
+---
+
+## 🗂️ Arquitetura do projeto
+
+O código foi dividido em arquivos e pastas de acordo com a responsabilidade de cada componente, facilitando a organização, a manutenção e a expansão.
+
+```
+├── main.py              # inicialização e fluxo principal do jogo
+├── constantes.py        # configurações compartilhadas
+├── classes/             # classes principais do jogo
+├── itens/               # coletáveis especiais
+├── estilo/              # construção gráfica de cenários e coletáveis
+├── jogadores/           # representação gráfica dos personagens jogáveis
+├── professores/         # representação gráfica dos professores
+├── uteis/               # colisão, áreas de interação e áudio
+└── assets/              # recursos externos (sons e imagens)
+```
+
+- **`main.py`** — cria os objetos, captura eventos do teclado e do mouse, atualiza a tela, controla as trilhas sonoras e gerencia os estados do jogo: tela inicial, escolha de personagem, execução da fase, pausa e telas de vitória/derrota.
+- **`classes/`** — contém a classe **`Fase`**, que gerencia os cenários, os diálogos, a geração dos coletáveis, as colisões, os efeitos dos itens, as vidas e os objetivos. Também reúne as classes do jogador, das palavras, dos professores, das portas, dos cenários, das interfaces e das transições. O sistema de ataques dos bosses é tratado por **`AtaqueProfessor`**, com apoio de `Laser`, `Parede` e `PalavraArremessada`.
+- **`itens/`** — classes dos quatro coletáveis (coração, raio, sapato e relógio), com movimentação, representação gráfica e área de colisão. Os efeitos sobre a jogabilidade são aplicados pela classe `Fase`.
+- **`estilo/`, `jogadores/`, `professores/`** — separam a parte visual das regras do jogo.
+- **`uteis/`** — verificação de colisões, áreas de interação e carregamento dos efeitos sonoros.
+- **`assets/`** — trilhas sonoras e efeitos de áudio, além de capturas de tela In Game.
+- **`constantes.py`** — centraliza tela, FPS, cores, velocidades, probabilidades, duração dos efeitos, palavras de cada fase, parâmetros dos ataques e diálogos dos professores.
+
+### Orientação a objetos
+
+Foi aplicada **herança** nas classes que compartilham funcionalidades de área de colisão e nos cenários dos desafios, que possuem uma classe-base com métodos gráficos reutilizados pelas classes de cada ambiente.
+
+---
+
+## 📚 Bibliotecas utilizadas
+
+| Biblioteca | Uso |
+|------------|-----|
+| **pygame** | Biblioteca principal: janela, renderização, eventos, sons e interface. É externa, instale com `pip install pygame`. |
+| **random** | Comportamentos aleatórios: posição e tipo dos itens, sorteio dos ataques dos professores, tela inicial, tela de seleção de personagens e tela final (para efeitos visuais aleatórios). |
+| **math** | Cálculos para efeitos visuais e animações: movimento das letras e interação com o mouse na tela inicial, cards de personagens, itens coletáveis, transições e efeitos da tela final (partículas e pulsação do título). |
+
+---
+
+## 🧠 Conceitos da disciplina aplicados
+
+Foram utilizados quase todos os assuntos abordados ao longo da disciplina:
+
+- **Funções** — divisão das responsabilidades em blocos menores e fáceis de manter.
+- **Laços de repetição** — execução contínua das mecânicas (atualização da interface, controle das ações).
+- **Estruturas condicionais** — escolha de estados das fases, coleta de palavras, entre outras ações.
+- **Programação Orientada a Objetos** — classes e objetos para representar entidades, características e comportamentos.
+- **Variáveis, estruturas de dados e POO.**
+
+---
+
+## 🛠️ Desafios enfrentados
+
+- **Adaptação ao Git e GitHub:** a maioria dos membros tinha pouca experiência com repositórios, branches, commits e sincronização. A prática constante, as pesquisas e a colaboração superaram essa etapa.
+- **Conflitos de merge:** com várias pessoas editando os mesmos arquivos, os conflitos eram comuns. O grupo passou a avisar previamente quando fazia modificações importantes, o que reduziu bastante o problema.
+
+Como resultado, a equipe ganhou experiência em versionamento, resolução de conflitos, organização de tarefas e desenvolvimento colaborativo.
+
+---
+
+## 👥 Equipe
+
+| Integrante | Função |
+|------------|--------|
+| Jakson, Lorenzo | Lógica de fases e de palavras |
+| Fernando | Personalização e efeitos |
+| João Hernandes | Cenários e skins |
+| João Santana | Sons e correções de bugs |
