@@ -137,11 +137,11 @@ class TelaInicial:
         y = 170 + math.sin(tempo / 500) * 8
         escala = 1 + math.sin(tempo / 300) * 0.03
 
-        sombra = self.fonte_titulo.render("VAMOS CINBORA", True, (0, 0, 0))
+        sombra = self.fonte_titulo.render("VAMOS CInBORA", True, (0, 0, 0))
         sombra = pygame.transform.rotozoom(sombra, 0, escala)
         tela.blit(sombra, sombra.get_rect(center=(LARGURA_TELA // 2 + 5, y + 5)))
 
-        titulo = self.fonte_titulo.render("VAMOS CINBORA", True, AMARELO)
+        titulo = self.fonte_titulo.render("VAMOS CInBORA", True, AMARELO)
         titulo = pygame.transform.rotozoom(titulo, 0, escala)
         tela.blit(titulo, titulo.get_rect(center=(LARGURA_TELA // 2, y)))
 
