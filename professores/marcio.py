@@ -2,56 +2,82 @@ import pygame
 import sys
 
 
-class Treinador35Anos(pygame.sprite.Sprite):
+class Treinador35AnosOculos(pygame.sprite.Sprite):
     PALETTE = {
         ".": None,              # Transparente
-        "K": (24, 24, 24),      # Contorno escuro
-        "H": (88, 56, 36),      # Cabelo castanho cacheado
-        "D": (52, 32, 20),      # Sombra/textura dos cachos
-        "S": (248, 200, 152),   # Pele
-        "J": (224, 172, 128),   # Sombra sutil do maxilar (rosto liso, sem barba)
-        "T": (42, 42, 48),      # Camisa polo preta (ombros mais largos, sem mochila)
-        "C": (82, 82, 92),      # Gola da camisa polo
-        "P": (30, 30, 36),      # Calça preta comprida
-        "B": (46, 46, 54),      # Dobra da calça preta
+        "K": (24, 24, 24),      # Contorno escuro / Pupilas
+        "H": (92, 58, 38),      # Cabelo castanho cacheado
+        "D": (54, 34, 22),      # Sombra/textura dos cachos
+        "M": (124, 80, 52),     # Brilho suave nos cachos
+        "S": (248, 200, 152),   # Pele principal
+        "J": (224, 172, 128),   # Sombra facial / Nariz / Queixo
+        "G": (52, 56, 68),      # Armação fina dos óculos
+        "L": (228, 244, 255),   # Lente transparente com leve reflexo
+        "W": (248, 248, 252),   # Branco dos olhos / Detalhe do tênis
+        "T": (38, 40, 46),      # Camisa polo preta
+        "E": (58, 62, 72),      # Sombra/dobra da camisa polo
+        "C": (86, 90, 102),     # Gola e botões da polo
+        "P": (28, 30, 36),      # Calça preta comprida
+        "B": (48, 52, 60),      # Costura/dobra da calça preta
         "R": (200, 44, 44),     # Tênis vermelho
-        "W": (248, 248, 248),   # Detalhe branco do tênis
     }
 
-    # Desenho pixel a pixel (16x27): homem de 35 anos sem barba, ombros largos, cabelo cacheado e polo preta
+    # Matriz de alta definição (32x48): óculos com aro fino, lentes claras e proporções FireRed
     SPRITE_DATA = [
-        "...KKKKKKKK.....",
-        "..KHHHHHHHHK....",
-        ".KHHDDDDDDHHK...",
-        ".KHDHHHHHHHDHK..",
-        ".KHHSSSSSSSHHK..",
-        "..KHSSSSSSSHK...",
-        "..KSSKSSKSSSK...",
-        "..KSSSSSSSSSK...",
-        "...KSJJJJJSK....",
-        "....KKKKKKK.....",
-        ".KKKTTCCCTTKKK..",
-        "KTTTTTTCTTTTTTK.",
-        "KTTTTTTTTTTTTTK.",
-        "KSSTTTTTTTTTSSK.",
-        "KSSTTTTTTTTTSSK.",
-        "KKKTTTTTTTTTKKK.",
-        "..KKPPPPPPPPKK..",
-        "...KPPPPPPPPK...",
-        "...KPPPBPPPPK...",
-        "...KPPPKPPPPK...",
-        "...KPPPKPPPPK...",
-        "...KPPPKPPPPK...",
-        "...KPPPKPPPPK...",
-        "...KRRRKRRRRK...",
-        "..KWWRRKRRRRWWK.",
-        "..KKKKKKKKKKKKK.",
-        "................",
+        "........KKKK..KKKK..KKKK........",
+        "......KKHHHHKKHHHHKKHHHHKK......",
+        ".....KHHDDDDHHHHHHHHDDDDHHK.....",
+        "....KHHMHHHHDDDDDDDDHHHHMHHK....",
+        "...KHHHDHHHHHDDDDDDHHHHHDHHHK...",
+        "..KHHHHMDDDDHHHHHHHHDDDDMHHHHK..",
+        "..KHHDDDDHHHHHHHHHHHHHHDDDDHHK..",
+        ".KHHMHHHHDDDDHHHHHHHHDDDDHHHHMK.",
+        ".KHHDDDDHSSSSSSSSSSSSSSSHDDDDHK.",
+        ".KHHDHHHSSSSSSSSSSSSSSSSSHHHDHK.",
+        ".KHHMHHSSSSSSSSSSSSSSSSSSSHHMHK.",
+        "..KHHDHSSDDDDDSSSSSDDDDDSSHDDK..",
+        "..KHHSHSSSSSSSSSSSSSSSSSSSHSHK..",
+        "...KSSHGGGGGGGSSSSSGGGGGGGHSSK..",
+        "...KGSGLLWKKLLGGGGGLWKKLLGKKGK..",
+        "....KSGLLWKKLLSSSSSLLWKKLLGSK...",
+        "....KSGGGGGGGGSSSSSGGGGGGGGSK...",
+        ".....KSSSSSSSSSSJSSSSSSSSSSK....",
+        ".....KSSSSSSSSSJJSSSSSSSSSSK....",
+        "......KSSSSSSSSSSSSSSSSSSSK.....",
+        "......KSSSSSSSJJJJJSSSSSSSK.....",
+        ".......KKSSSSSSSSSSSSSSSKK......",
+        ".........KKKKKKKKKKKKKKK........",
+        "......KKKKKTTTTCCCTTTTTKKKK.....",
+        "....KKTTTTTTTECCCCCTTTTTTTTKK...",
+        "...KTTTTTTTTTEEECEETTTTTTTTTTK..",
+        "..KTTTTTTTTTTTEECETTTTTTTTTTTTK.",
+        "..KTTTTKTTTTTTTECTTTTTTTKTTTTTK.",
+        ".KTTTTTKTTTTTTTTCTTTTTTTKTTTTTTK",
+        ".KSSSSSKTTTTTTTTCTTTTTTTKSSSSSSK",
+        ".KSSSSSKTTTTTTTTTTTTTTTTKSSSSSSK",
+        ".KSSSSSKTTTTTTTTTTTTTTTTKSSSSSSK",
+        ".KSSSSSKTTTTTTTTTTTTTTTTKSSSSSSK",
+        ".KSSSSSKTTTTTTTTTTTTTTTTKSSSSSSK",
+        "..KKKKK.KKKKKKKKKKKKKKKK.KKKKK..",
+        "........KPPPPPPBBPPPPPPK........",
+        "........KPPPPPPBBPPPPPPK........",
+        "........KPPPPPPKKPPPPPPK........",
+        "........KPPPPPPKKPPPPPPK........",
+        "........KPPPPPPKKPPPPPPK........",
+        "........KPPPPPPKKPPPPPPK........",
+        "........KPPPPPPKKPPPPPPK........",
+        "........KPPPPPPKKPPPPPPK........",
+        "........KRRRRRRKKRRRRRRK........",
+        ".......KWWWRRRRKKRRRRWWWK.......",
+        ".......KWWWWWWWKKWWWWWWWK.......",
+        ".......KKKKKKKK..KKKKKKKK.......",
+        "................................",
     ]
 
-    def __init__(self, x, y, scale=4, speed=3):
+    def __init__(self, x, y, scale=2, speed=3):
         super().__init__()
-        w, h = 16, 27
+        h = len(self.SPRITE_DATA)
+        w = len(self.SPRITE_DATA[0])
         self.speed = speed
 
         surf = pygame.Surface((w, h), pygame.SRCALPHA)
@@ -92,10 +118,10 @@ class Treinador35Anos(pygame.sprite.Sprite):
 def main():
     pygame.init()
     screen = pygame.display.set_mode((480, 320))
-    pygame.display.set_caption("Personagem 35 Anos - Sem Barba")
+    pygame.display.set_caption("Personagem 35 Anos - Óculos 32x48")
     clock = pygame.time.Clock()
 
-    jogador = Treinador35Anos(240, 160)
+    jogador = Treinador35AnosOculos(240, 160)
     grupo = pygame.sprite.Group(jogador)
 
     while True:
