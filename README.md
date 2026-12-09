@@ -157,9 +157,7 @@ O código foi dividido em arquivos e pastas de acordo com a responsabilidade de 
 ├── constantes.py        # configurações compartilhadas
 ├── classes/             # classes principais do jogo
 ├── itens/               # coletáveis especiais
-├── estilo/              # construção gráfica de cenários e coletáveis
-├── jogadores/           # representação gráfica dos personagens jogáveis
-├── professores/         # representação gráfica dos professores
+├── estilo/              # construção gráfica de cenários, coletáveis e skins dos professores e alunos
 ├── uteis/               # colisão, áreas de interação e áudio
 └── assets/              # recursos externos (sons e imagens)
 ```
@@ -167,7 +165,7 @@ O código foi dividido em arquivos e pastas de acordo com a responsabilidade de 
 - **`main.py`** — cria os objetos, captura eventos do teclado e do mouse, atualiza a tela, controla as trilhas sonoras e gerencia os estados do jogo: tela inicial, escolha de personagem, execução da fase, pausa e telas de vitória/derrota.
 - **`classes/`** — contém a classe **`Fase`**, que gerencia os cenários, os diálogos, a geração dos coletáveis, as colisões, os efeitos dos itens, as vidas e os objetivos. Também reúne as classes do jogador, das palavras, dos professores, das portas, dos cenários, das interfaces e das transições. O sistema de ataques dos bosses é tratado por **`AtaqueProfessor`**, com apoio de `Laser`, `Parede` e `PalavraArremessada`.
 - **`itens/`** — classes dos quatro coletáveis (coração, raio, sapato e relógio), com movimentação, representação gráfica e área de colisão. Os efeitos sobre a jogabilidade são aplicados pela classe `Fase`.
-- **`estilo/`, `jogadores/`, `professores/`** — separam a parte visual das regras do jogo.
+- **`estilo/`** — separa a parte visual das regras do jogo.
 - **`uteis/`** — verificação de colisões, áreas de interação e carregamento dos efeitos sonoros.
 - **`assets/`** — trilhas sonoras e efeitos de áudio, além de capturas de tela In Game.
 - **`constantes.py`** — centraliza tela, FPS, cores, velocidades, probabilidades, duração dos efeitos, palavras de cada fase, parâmetros dos ataques e diálogos dos professores.
@@ -191,6 +189,7 @@ Foi aplicada **herança** nas classes que compartilham funcionalidades de área 
 | **Discord** | Utilizado algumas vezes para fazer chamadas com todos do grupo e alinhar o andamento do projeto. |
 | **Claude e Gemini** | Utilizados principalmente na criação dos cenários e skins dos personagens. |
 | **Mixkit, Kennedy e Pixabay** | Utilizados no manuseio e modificações dos sons do jogo. |
+| **Git e Github** | Utilizados para o versionamento do código. |
 
 ---
 
