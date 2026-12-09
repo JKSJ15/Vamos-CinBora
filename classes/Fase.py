@@ -410,7 +410,7 @@ class Fase:
             tempo_atual = pygame.time.get_ticks()
 
             # Gerar palavras, coração, sapato, raio ou relógio aleatoriamente
-            if tempo_atual - self.ultimo_spawn >= self.intervalo_spawn:
+            if not self.ataque.bloqueia_palavras() and tempo_atual - self.ultimo_spawn >= self.intervalo_spawn:
                 sorteio = random.random()
                 limite = CHANCE_CORACAO
                 if sorteio < limite:
