@@ -69,15 +69,25 @@ class AtaqueProfessor:
         rect = self.professor.pegar_reacao()
         return (rect.centerx, rect.bottom)
 
-    # cria uma onda de lasers em faixas sorteadas (horizontais ou verticais)
-    def criar_lasers(self, tempo_atual):
-        for _ in range(LASER_POR_ONDA):
+    # cria uma onda de lasers que sempre atravessam o jogador, mas sem estar centralizados nele
+    def criar_lasers(self, tempo_atual, jogador):
+
+        alvo = pygame.Rect(jogador.pegar_reacao())
+        if random.random() < 0.3:
+            self.criar_corredor(tempo_atual, jogador)
+            return
+        
+        for i in range(LASER_POR_ONDA):
             texto = random.choice(LASER_TEXTOS)
-            if random.random() < 0.5:
-                y = random.randint(ALTURA_HUD, ALTURA_TELA - LASER_ESPESSURA)
+            if i % 2 == 0:
+                # faixa horizontal: qualquer altura em que ela ainda encoste no jogador
+                y = random.randint(alvo.top - LASER_ESPESSURA + 1, alvo.bottom - 1)
+                y = max(ALTURA_HUD, min(y, ALTURA_TELA - LASER_ESPESSURA))
                 rect = pygame.Rect(0, y, LARGURA_TELA, LASER_ESPESSURA)
             else:
-                x = random.randint(0, LARGURA_TELA - LASER_ESPESSURA)
+                # faixa vertical: qualquer coluna em que ela ainda encoste no jogador
+                x = random.randint(alvo.left - LASER_ESPESSURA + 1, alvo.right - 1)
+                x = max(0, min(x, LARGURA_TELA - LASER_ESPESSURA))
                 rect = pygame.Rect(x, ALTURA_HUD, LASER_ESPESSURA, ALTURA_TELA - ALTURA_HUD)
             self.lasers.append(Laser(rect, texto, tempo_atual))
  
@@ -92,6 +102,24 @@ class AtaqueProfessor:
         elif not laser_ativo and self.laser_tocando:
             self.audio.laser.stop()
             self.laser_tocando = False
+
+    def criar_corredor(self, tempo_atual, jogador):
+        alvo = pygame.Rect(jogador.pegar_reacao())
+        folga = 12  # espaço livre acima e abaixo do jogador (menor = mais apertado)
+
+        # laser de cima: termina logo acima da cabeça do jogador (e nunca invade o HUD)
+        fim_cima = alvo.top - folga
+        topo = max(ALTURA_HUD, fim_cima - LASER_ESPESSURA)
+        if fim_cima - topo > 0:
+            rect = pygame.Rect(0, topo, LARGURA_TELA, fim_cima - topo)
+            self.lasers.append(Laser(rect, random.choice(LASER_TEXTOS), tempo_atual))
+
+        # laser de baixo: começa logo abaixo dos pés do jogador (e nunca sai da tela)
+        inicio_baixo = alvo.bottom + folga
+        base = min(ALTURA_TELA, inicio_baixo + LASER_ESPESSURA)
+        if base - inicio_baixo > 0:
+            rect = pygame.Rect(0, inicio_baixo, LARGURA_TELA, base - inicio_baixo)
+            self.lasers.append(Laser(rect, random.choice(LASER_TEXTOS), tempo_atual))
 
     # atualiza o ataque; devolve a lista de palavras arremessadas neste frame (só na fase 3)
     def atualizar(self, tempo_atual, jogador, palavras_proibidas, velocidade):
@@ -119,7 +147,7 @@ class AtaqueProfessor:
                     palavra = random.choice(palavras_proibidas)
                     novas.append(PalavraArremessada(velocidade * ATAQUE_FATOR_VEL, palavra, self.origem_tiro(), alvo))
                 elif self.tipo == "laser":
-                    self.criar_lasers(tempo_atual)
+                    self.criar_lasers(tempo_atual, jogador)
                 else:
                     self.paredes.append(Parede(palavras_proibidas, velocidade * PAREDE_FATOR_VEL))
 
