@@ -15,7 +15,7 @@ Só que os professores mais temidos da graduação transformaram a aprovação e
 - [Itens especiais](#-itens-especiais)
 - [Fases](#-fases)
 - [Arquitetura do projeto](#-arquitetura-do-projeto)
-- [Bibliotecas utilizadas](#-bibliotecas-utilizadas)
+- [Bibliotecas, frameworks e ferramentas utilizadas](#-bibliotecas-frameworks-e-ferramentas-utilizadas)
 - [Conceitos da disciplina aplicados](#-conceitos-da-disciplina-aplicados)
 - [Desafios enfrentados](#-desafios-enfrentados)
 - [Equipe](#-equipe)
@@ -178,13 +178,19 @@ Foi aplicada **herança** nas classes que compartilham funcionalidades de área 
 
 ---
 
-## 📚 Bibliotecas utilizadas
+## 📚 Bibliotecas, frameworks e ferramentas utilizadas
 
-| Biblioteca | Uso |
-|------------|-----|
+| Biblioteca / Ferramenta | Uso |
+|-------------------------|-----|
 | **pygame** | Biblioteca principal: janela, renderização, eventos, sons e interface. É externa, instale com `pip install pygame`. |
 | **random** | Comportamentos aleatórios: posição e tipo dos itens, sorteio dos ataques dos professores, tela inicial, tela de seleção de personagens e tela final (para efeitos visuais aleatórios). |
 | **math** | Cálculos para efeitos visuais e animações: movimento das letras e interação com o mouse na tela inicial, cards de personagens, itens coletáveis, transições e efeitos da tela final (partículas e pulsação do título). |
+| **Python 3** | Linguagem utilizada na construção do projeto. |
+| **VS Code** | Principal IDE utilizada por todos os membros do grupo, sendo o ambiente de trabalho. |
+| **WhatsApp** | Um dos principais meios de comunicação do grupo, sendo utilizado principalmente para comunicação e votações. |
+| **Discord** | Utilizado algumas vezes para fazer chamadas com todos do grupo e alinhar o andamento do projeto. |
+| **Claude e Gemini** | Utilizados principalmente na criação dos cenários e skins dos personagens. |
+| **Mixkit, Kennedy e Pixabay** | Utilizados no manuseio e modificações dos sons do jogo. |
 
 ---
 
