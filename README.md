@@ -191,6 +191,7 @@ Foi aplicada **herança** nas classes que compartilham funcionalidades de área 
 | **Discord** | Utilizado algumas vezes para fazer chamadas com todos do grupo e alinhar o andamento do projeto. |
 | **Claude e Gemini** | Utilizados principalmente na criação dos cenários e skins dos personagens. |
 | **Mixkit, Kennedy e Pixabay** | Utilizados no manuseio e modificações dos sons do jogo. |
+| **Git e Github** | Utilizados para o versionamento do código. |
 
 ---
 
