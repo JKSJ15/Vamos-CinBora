@@ -1,7 +1,7 @@
-from jogadores.jogador1 import Treinador1
-from jogadores.jogador2 import Treinadora1
-from jogadores.jogador3 import Treinadora2
-from jogadores.jogador4 import Treinador2
+from estilo.jogadores.jogador1 import Treinador1
+from estilo.jogadores.jogador2 import Treinadora1
+from estilo.jogadores.jogador3 import Treinadora2
+from estilo.jogadores.jogador4 import Treinador2
 
 # lista de skins que o jogador pode escolher: (nome mostrado na tela, classe do sprite)
 SKINS = [

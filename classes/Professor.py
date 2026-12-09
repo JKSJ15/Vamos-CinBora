@@ -1,9 +1,9 @@
 import pygame
 from constantes import DIALOGO_FASE1, DIALOGO_FASE2, DIALOGO_FASE3
 from uteis.pegarReacao import pegarReacao
-from professores.stefan import Professor as SpriteStefan
-from professores.marcio import Treinador35AnosOculos as SpriteMarcio
-from professores.nivan import ProfessorJovem as SpriteNivan
+from estilo.professores.stefan import Professor as SpriteStefan
+from estilo.professores.marcio import Treinador35AnosOculos as SpriteMarcio
+from estilo.professores.nivan import ProfessorJovem as SpriteNivan
 
 # mesma escala das skins do jogador (carregar_skin(indice, 4)), pra ficarem do mesmo tamanho
 ESCALA_PROFESSOR = 4

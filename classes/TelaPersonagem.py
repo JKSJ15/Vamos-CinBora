@@ -1,7 +1,7 @@
 import pygame
 import random
 import math
-from jogadores.skins import SKINS, carregar_skin
+from estilo.jogadores.skins import SKINS, carregar_skin
 from constantes import LARGURA_TELA, ALTURA_TELA, BRANCO, AMARELO
 
 

@@ -1,7 +1,7 @@
 import pygame
 from constantes import COR_JOGADOR, LARGURA_TELA, ALTURA_TELA
 from uteis.pegarReacao import pegarReacao
-from jogadores.skins import carregar_skin
+from estilo.jogadores.skins import carregar_skin
 
 class Jogador(pegarReacao):
     # inicialização
